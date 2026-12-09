@@ -1,0 +1,63 @@
+﻿@model Cart
+@{
+    Layout = "~/Views/Store/_Layout.cshtml";
+    ViewData["Title"] = "Кошик";
+}
+
+<h2 class="m-3">Ваш кошик</h2>
+<div class="container-fluid">
+    <div class="row">
+        <div class="col fw-bold">Кількість</div>
+        <div class="col fw-bold">Товар</div>
+        <div class="col fw-bold text-end">Ціна</div>
+        <div class="col fw-bold text-end">Загальна сума</div>
+        <div class="col"></div>
+    </div>
+    @if (Model.Selections.Count() == 0)
+    {
+        <div class="row mt-2">
+            <div class="col-12">
+                <h4>Кошик порожній</h4>
+            </div>
+        </div>
+    }
+    else
+    {
+        foreach (OrderLine line in Model.Selections)
+        {
+            <div class="row mt-1">
+                <div class="col">@line.Quantity</div>
+                <div class="col">@line.Product.Name</div>
+                <div class="col text-end">@line.Product.RetailPrice.ToString("f2")</div>
+                <div class="col text-end">@((line.Product.RetailPrice * line.Quantity).ToString("f2"))</div>
+                <div class="col">
+                    <form asp-action="RemoveFromCart" method="post">
+                        <input type="hidden" name="returnUrl" value="@ViewBag.returnUrl" />
+                        <button type="submit" name="productId" value="@line.ProductId" class="btn btn-sm btn-outline-danger">
+                            Видалити
+                        </button>
+                    </form>
+                </div>
+            </div>
+        }
+    }
+    <div class="row mt-2">
+        <div class="col"></div>
+        <div class="col"></div>
+        <div class="col text-end fw-bold">Усього:</div>
+        <div class="col text-end fw-bold">
+            @(Model.Selections.Sum(e => e.Product.RetailPrice * e.Quantity).ToString("f2"))
+        </div>
+        <div class="col"></div>
+    </div>
+</div>
+<div class="m-3">
+    @if (ViewBag.returnUrl != null)
+    {
+        <a href="@ViewBag.returnUrl" class="btn btn-outline-primary">Продовжити покупки</a>
+    }
+    @if (Model.Selections.Count() > 0)
+    {
+        <a asp-action="CreateOrder" class="btn btn-primary">Оформити замовлення</a>
+    }
+</div>

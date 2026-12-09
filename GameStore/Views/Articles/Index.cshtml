@@ -1,0 +1,41 @@
+﻿@model IEnumerable<Article>
+@{
+    ViewData["Title"] = "Статті";
+}
+
+<h3 class="p-2 bg-primary text-white text-center">Статті (новини)</h3>
+
+<div class="container-fluid mt-3">
+    <div class="row">
+        <div class="col-1 fw-bold">Id</div>
+        <div class="col fw-bold">Заголовок</div>
+        <div class="col-2 fw-bold">Дата</div>
+        <div class="col-2 fw-bold">Статус</div>
+        <div class="col-4"></div>
+    </div>
+    @foreach (Article a in Model)
+    {
+        <div class="row p-2">
+            <div class="col-1">@a.Id</div>
+            <div class="col">@a.Title</div>
+            <div class="col-2">@a.CreatedAt.ToString("dd.MM.yyyy HH:mm")</div>
+            <div class="col-2">@(a.IsPublished ? "Опубліковано" : "Чернетка")</div>
+            <div class="col-4">
+                <a asp-action="Edit" asp-route-id="@a.Id" class="btn btn-sm btn-outline-primary">Редагувати</a>
+                <form asp-action="Publish" method="post" class="d-inline">
+                    <input type="hidden" name="id" value="@a.Id" />
+                    <button type="submit" class="btn btn-sm btn-outline-success">
+                        @(a.IsPublished ? "Зняти з публікації" : "Опублікувати")
+                    </button>
+                </form>
+                <form asp-action="Delete" method="post" class="d-inline">
+                    <input type="hidden" name="id" value="@a.Id" />
+                    <button type="submit" class="btn btn-sm btn-outline-danger">Видалити</button>
+                </form>
+            </div>
+        </div>
+    }
+    <div class="text-center p-2">
+        <a asp-action="Edit" asp-route-id="0" class="btn btn-primary">Створити статтю</a>
+    </div>
+</div>

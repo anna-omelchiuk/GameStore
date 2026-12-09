@@ -1,0 +1,12 @@
+﻿@{
+    Layout = "~/Views/Store/_Layout.cshtml";
+    ViewData["Title"] = "Замовлення оформлено";
+}
+
+<div class="text-center m-4">
+    <h2>Дякуємо!</h2>
+    <p>Дякуємо за замовлення!</p>
+    <p>Ми зв'яжемося з Вами найближчим часом.</p>
+    <a asp-action="Index" asp-controller="Store" class="btn btn-primary">Ок</a>
+    <a asp-action="MyOrders" asp-controller="Cart" class="btn btn-outline-primary">Мої замовлення</a>
+</div>

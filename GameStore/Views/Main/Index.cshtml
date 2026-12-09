@@ -1,0 +1,52 @@
+﻿@model IEnumerable<Product>
+@{
+    Layout = "~/Views/Store/_Layout.cshtml";
+    ViewData["Title"] = "Головна";
+}
+
+<div class="container mt-3">
+
+    <h3 class="p-2 bg-primary text-white text-center">Новини</h3>
+    <div class="row">
+        @foreach (Article a in ViewBag.Articles)
+        {
+            <div class="col-md-4">
+                <div class="card mb-3 h-100">
+                    <div class="card-body">
+                        <h5 class="card-title">@a.Title</h5>
+                        <h6 class="card-subtitle mb-2 text-muted">@a.CreatedAt.ToString("dd.MM.yyyy")</h6>
+                        <p class="card-text" style="white-space: pre-line">@a.Text</p>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+    @if (((IEnumerable<Article>)ViewBag.Articles).Count() == 0)
+    {
+        <p class="text-center">Новин поки немає</p>
+    }
+
+    <h3 class="p-2 mt-4 bg-primary text-white text-center">Нові товари</h3>
+    @foreach (Product p in Model)
+    {
+        <div class="card m-1 p-2 bg-light">
+            <h5>
+                @p.Name
+                <small class="text-muted">(@p.Category.Name)</small>
+                <span style="float:right">@p.RetailPrice.ToString("f2")</span>
+            </h5>
+            <form asp-action="AddToCart" asp-controller="Cart" method="post">
+                <input type="hidden" name="Id" value="@p.Id" />
+                <input type="hidden" name="Name" value="@p.Name" />
+                <input type="hidden" name="RetailPrice" value="@p.RetailPrice" />
+                <input type="hidden" name="returnUrl" value="@ViewContext.HttpContext.Request.PathAndQuery()" />
+                <span>@(p.Description ?? "Немає опису")</span>
+                <button type="submit" class="btn btn-success btn-sm" style="float:right">Додати у кошик</button>
+            </form>
+        </div>
+    }
+
+    <div class="mt-4">
+        @await Component.InvokeAsync("TopProducts")
+    </div>
+</div>

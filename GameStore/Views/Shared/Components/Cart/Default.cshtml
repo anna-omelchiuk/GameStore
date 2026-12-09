@@ -1,0 +1,17 @@
+﻿@model Cart
+
+@if (Model?.Selections?.Count() > 0)
+{
+    <div>
+        @Model.Selections.Sum(e => e.Quantity) шт.,
+        @(Model.Selections.Sum(e => e.Quantity * e.Product.RetailPrice).ToString("f2"))
+    </div>
+    if (ViewContext.RouteData.Values["controller"] as string != "Cart")
+    {
+        <a asp-action="Index" asp-controller="Cart" class="btn btn-sm btn-light">В кошик</a>
+    }
+}
+else
+{
+    <span>Кошик порожній</span>
+}

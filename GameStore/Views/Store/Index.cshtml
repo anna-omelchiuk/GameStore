@@ -1,0 +1,60 @@
+﻿@model PagedList<Product>
+@{
+    ViewData["Title"] = "Каталог";
+}
+
+<div class="container-fluid">
+    <div class="row g-0">
+        <div class="col-auto">
+            @await Html.PartialAsync("Categories", ViewBag.Categories as PagedList<Category>)
+        </div>
+        <div class="col">
+            <div class="container-fluid">
+                <div class="row pt-1 pb-1">
+                    <div class="col text-center">
+                        @await Html.PartialAsync("_Pages", Model)
+                    </div>
+                </div>
+                <div class="row pt-1 pb-1">
+                    <div class="col"></div>
+                    <div class="col-6 text-center">
+                        <input form="pageform" type="hidden" name="options.searchpropertyname" value="Name" />
+                        <input form="pageform" name="options.searchterm" placeholder="Пошук..." class="form-control" />
+                    </div>
+                    <div class="col">
+                        <button form="pageform" class="btn btn-secondary" type="submit">Пошук</button>
+                    </div>
+                    <div class="col"></div>
+                </div>
+
+                @foreach (Product p in Model)
+                {
+                    <div class="row">
+                        <div class="col">
+                            <div class="card m-1 p-1 bg-light">
+                                <div class="p-1">
+                                    <h4>
+                                        @p.Name
+                                        <span style="float:right">
+                                            <small>@p.RetailPrice.ToString("f2")</small>
+                                        </span>
+                                    </h4>
+                                </div>
+                                <form id="@p.Id" asp-action="AddToCart" asp-controller="Cart" method="post">
+                                    <input type="hidden" name="Id" value="@p.Id" />
+                                    <input type="hidden" name="Name" value="@p.Name" />
+                                    <input type="hidden" name="RetailPrice" value="@p.RetailPrice" />
+                                    <input type="hidden" name="returnUrl" value="@ViewContext.HttpContext.Request.PathAndQuery()" />
+                                    <span class="card-text p-1">
+                                        @(p.Description ?? "Немає опису")
+                                        <button type="submit" class="btn btn-success btn-sm" style="float:right">Додати у кошик</button>
+                                    </span>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>

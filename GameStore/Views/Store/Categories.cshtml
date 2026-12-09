@@ -1,0 +1,40 @@
+﻿@model PagedList<Category>
+
+<div class="container-fluid mt-4">
+    <div class="row g-0">
+        <div class="col mt-1">
+            <button form="pageform" name="category" value="0" type="submit"
+                    class="btn w-100 @(ViewBag.SelectedCategory == 0 ? "btn-primary" : "btn-outline-primary")">
+                Всі
+            </button>
+        </div>
+    </div>
+    <div class="row g-0 mt-4"></div>
+    <div class="row g-0">
+        <div class="col mt-1">
+            <button form="pageform" name="catoptions.currentPage" value="@(Model.CurrentPage - 1)" type="submit"
+                    class="btn w-100 btn-outline-secondary @(Model.HasPreviousPage ? "" : "disabled")">
+                Назад
+            </button>
+        </div>
+    </div>
+    @foreach (Category c in Model)
+    {
+        <div class="row g-0">
+            <div class="col mt-1">
+                <button form="pageform" name="category" value="@c.Id" type="submit"
+                        class="btn w-100 @(ViewBag.SelectedCategory == c.Id ? "btn-primary" : "btn-outline-primary")">
+                    @c.Name
+                </button>
+            </div>
+        </div>
+    }
+    <div class="row g-0">
+        <div class="col mt-1">
+            <button form="pageform" name="catoptions.currentPage" value="@(Model.CurrentPage + 1)" type="submit"
+                    class="btn w-100 btn-outline-secondary @(!Model.HasNextPage ? "disabled" : "")">
+                Вперед
+            </button>
+        </div>
+    </div>
+</div>

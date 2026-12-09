@@ -1,0 +1,47 @@
+﻿@model IEnumerable<Product>
+
+<div class="row">
+    <div class="col-1 fw-bold">Id</div>
+    <div class="col fw-bold">Назва</div>
+    <div class="col fw-bold">Категорія</div>
+    <div class="col fw-bold">Закупівельна ціна</div>
+    <div class="col fw-bold">Роздрібна ціна</div>
+</div>
+
+@{
+    int i = 0;
+}
+
+<form asp-action="UpdateAll" method="post">
+    @foreach (Product p in Model)
+    {
+        <div class="row mt-1">
+            <div class="col-1">
+                @p.Id
+                <input type="hidden" name="Products[@i].Id" value="@p.Id">
+            </div>
+            <div class="col">
+                <input class="form-control" name="Products[@i].Name" value="@p.Name" required>
+            </div>
+            <div class="col">
+                <select class="form-select" name="Products[@i].CategoryId">
+                    @foreach (Category c in ViewBag.Categories)
+                    {
+                        <option value="@c.Id" selected="@(c.Id == p.CategoryId)">@c.Name</option>
+                    }
+                </select>
+            </div>
+            <div class="col">
+                <input class="form-control" name="Products[@i].PurchasePrice" value="@p.PurchasePrice">
+            </div>
+            <div class="col">
+                <input class="form-control" name="Products[@i].RetailPrice" value="@p.RetailPrice">
+            </div>
+        </div>
+        i++;
+    }
+    <div class="form-group text-center mt-2">
+        <button class="btn btn-primary" type="submit">Зберегти</button>
+        <a asp-action="Index" class="btn btn-secondary">Скасування</a>
+    </div>
+</form>

@@ -1,0 +1,43 @@
+﻿<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - GameStore</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/GameStore.styles.css" asp-append-version="true" />
+</head>
+<body>
+    <div class="container-fluid">
+        <div class="row bg-dark p-3 text-white align-items-center">
+            <div class="col-auto">
+                <h4 class="m-0">
+                    <a asp-controller="Main" asp-action="Index" class="text-white text-decoration-none">Магазин ігор</a>
+                </h4>
+            </div>
+            <div class="col">
+                <a asp-controller="Main" asp-action="Index" class="btn btn-sm btn-outline-light">Головна</a>
+                <a asp-controller="Store" asp-action="Index" class="btn btn-sm btn-outline-light">Каталог</a>
+                <a asp-controller="Cart" asp-action="MyOrders" class="btn btn-sm btn-outline-light">Мої замовлення</a>
+                <a asp-controller="Home" asp-action="Index" class="btn btn-sm btn-outline-secondary">Адмін-панель</a>
+            </div>
+            <div class="col-auto text-end">
+                @await Component.InvokeAsync("Cart")
+            </div>
+        </div>
+    </div>
+
+    @RenderBody()
+
+    <footer class="border-top footer text-muted">
+        <div class="container">
+            &copy; 2026 - GameStore - <a asp-controller="Home" asp-action="Privacy">Privacy</a>
+        </div>
+    </footer>
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

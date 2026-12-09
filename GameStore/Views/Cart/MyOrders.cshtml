@@ -1,0 +1,56 @@
+﻿@model IEnumerable<Order>
+@{
+    Layout = "~/Views/Store/_Layout.cshtml";
+    ViewData["Title"] = "Мої замовлення";
+}
+
+<h2 class="m-3">Мої замовлення</h2>
+
+<div class="container-fluid">
+    @if (Model.Count() == 0)
+    {
+        <h5 class="m-3">У вас ще немає замовлень</h5>
+    }
+    @foreach (Order order in Model)
+    {
+        <div class="card m-2">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <span>
+                    Замовлення №@(order.Id),
+                    @order.CustomerName, @order.Address, @order.State, @order.ZipCode
+                    (@(order.Shipped ? "Надіслано" : "Очікується відправлення"))
+                </span>
+                <form asp-action="DeleteMyOrder" method="post">
+                    <input type="hidden" name="id" value="@order.Id" />
+                    <button type="submit" class="btn btn-sm btn-outline-danger"
+                            onclick="return confirm('Видалити замовлення №@(order.Id)?')">
+                        Видалити
+                    </button>
+                </form>
+            </div>
+            <div class="card-body">
+                <div class="row fw-bold">
+                    <div class="col">Товар</div>
+                    <div class="col text-end">Ціна</div>
+                    <div class="col text-end">Кількість</div>
+                    <div class="col text-end">Сума</div>
+                </div>
+                @foreach (OrderLine line in order.Lines)
+                {
+                    <div class="row">
+                        <div class="col">@line.Product.Name</div>
+                        <div class="col text-end">@line.Product.RetailPrice.ToString("f2")</div>
+                        <div class="col text-end">@line.Quantity</div>
+                        <div class="col text-end">@((line.Product.RetailPrice * line.Quantity).ToString("f2"))</div>
+                    </div>
+                }
+                <div class="row fw-bold mt-1">
+                    <div class="col"></div>
+                    <div class="col"></div>
+                    <div class="col text-end">Усього:</div>
+                    <div class="col text-end">@(order.Lines.Sum(e => e.Product.RetailPrice * e.Quantity).ToString("f2"))</div>
+                </div>
+            </div>
+        </div>
+    }
+</div>

@@ -1,0 +1,91 @@
+﻿@model PagedList<Product>
+@{
+    ViewData["Title"] = "Всі товари";
+    ViewBag.searches = new string[] { "Name", "Category.Name" };
+    ViewBag.sorts = new string[] { "Name", "Category.Name", "PurchasePrice", "RetailPrice" };
+}
+
+<h3 class="p-2 bg-primary text-white text-center">Товари</h3>
+
+@await Html.PartialAsync("_PageOptions", Model)
+
+<div class="container">
+    @if (ViewBag.UpdateAll != true)
+    {
+        <div class="row">
+            <div class="col fw-bold">Назва</div>
+            <div class="col fw-bold">Категорія</div>
+            <div class="col fw-bold">Закупівельна ціна</div>
+            <div class="col fw-bold">Роздрібна ціна</div>
+            <div class="col"></div>
+        </div>
+
+        <form asp-action="AddProduct" method="post">
+            <div class="row p-2 bg-light">
+                <div class="col">
+                    <input name="Name" class="form-control" placeholder="Назва" required />
+                </div>
+                <div class="col">
+                    <select name="CategoryId" class="form-select" required>
+                        <option value="" disabled selected>Категорія</option>
+                        @foreach (Category c in ViewBag.Categories)
+                        {
+                            <option value="@c.Id">@c.Name</option>
+                        }
+                    </select>
+                </div>
+                <div class="col">
+                    <input name="PurchasePrice" class="form-control" placeholder="0,00" required />
+                </div>
+                <div class="col">
+                    <input name="RetailPrice" class="form-control" placeholder="0,00" required />
+                </div>
+                <div class="col">
+                    <button type="submit" class="btn btn-primary">Додати</button>
+                </div>
+            </div>
+        </form>
+
+        if (Model.Count() == 0)
+        {
+            <div class="row">
+                <div class="col text-center p-2">Немає даних</div>
+            </div>
+        }
+        else
+        {
+            foreach (Product product in Model)
+            {
+                <div class="row p-2">
+                    <div class="col">@product.Name</div>
+                    <div class="col">@product.Category.Name</div>
+                    <div class="col text-end">@product.PurchasePrice</div>
+                    <div class="col text-end">@product.RetailPrice</div>
+                    <div class="col">
+                        <form asp-action="DeleteProduct" method="post">
+                            <input type="hidden" name="Id" value="@product.Id">
+                            <a asp-action="UpdateProduct" asp-route-id="@product.Id" class="btn btn-sm btn-outline-primary">Редагувати</a>
+                            <button type="submit" class="btn btn-sm btn-outline-danger">Видалити</button>
+                        </form>
+                    </div>
+                </div>
+            }
+        }
+
+        <div class="text-center p-2">
+            <a asp-action="UpdateProduct" asp-route-id="0" class="btn btn-outline-primary">Додати через форму</a>
+            <a asp-action="UpdateAll"
+               asp-route-options.CurrentPage="@Model.CurrentPage"
+               asp-route-options.PageSize="@Model.PageSize"
+               class="btn btn-primary">Редагувати все</a>
+        </div>
+    }
+    else
+    {
+        @await Html.PartialAsync("_InlineEditor", Model)
+    }
+</div>
+
+<div class="text-center">
+    @await Html.PartialAsync("_Pages", Model)
+</div>
